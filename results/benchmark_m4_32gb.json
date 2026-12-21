@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-21",
+  "hardware": "MacBook Air (Mac16,12), Apple M4 (10-core GPU, fanless), 32 GB unified memory",
+  "os": "macOS 27.2.1",
+  "runtime": "Splash 1.9.0 (--language-only, DFlash-2 assistant draft, persistent prefix cache, Apple Neural Engine FFN split)",
+  "model": "meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K",
+  "draft_model": "meta-models/Muse-Glimmer-1.5-30B-assistant",
+  "model_size_gib": 14.61,
+  "draft_size_gb": 5.54,
+  "load_time_s": 5.96,
+  "maximum_context_tokens": 847761,
+  "memory_pressure": "normal",
+  "ane_ffn_split": {
+    "row_1024_ms_ane_split": 67.4,
+    "row_1024_ms_gpu_only": 242.7,
+    "calibration_s": 141.5
+  },
+  "quick_benchmark": [
+    {
+      "label": "short (~700t) low",
+      "effort": "low",
+      "prompt_tokens": 722,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "ttft_s": 4.9,
+      "prefill_tok_s": 147.5,
+      "decode_tok_s": 23.2,
+      "dflash2_tok_per_cycle": 4.6,
+      "thermal_state": "nominal"
+    },
+    {
+      "label": "short (~700t) high",
+      "effort": "high",
+      "prompt_tokens": 722,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "ttft_s": 4.97,
+      "prefill_tok_s": 145.1,
+      "decode_tok_s": 20.7,
+      "dflash2_tok_per_cycle": 4.2,
+      "thermal_state": "nominal"
+    },
+    {
+      "label": "16K cold (low)",
+      "effort": "low",
+      "prompt_tokens": 15286,
+      "cached_tokens": 0,
+      "completion_tokens": 75,
+      "ttft_s": 115.26,
+      "prefill_tok_s": 132.6,
+      "decode_tok_s": 16.0,
+      "dflash2_tok_per_cycle": 4.6,
+      "thermal_state": "fair"
+    },
+    {
+      "label": "16K cached follow-up (low)",
+      "effort": "low",
+      "prompt_tokens": 15332,
+      "cached_tokens": 15264,
+      "completion_tokens": 256,
+      "ttft_s": 2.42,
+      "decode_tok_s": 12.9,
+      "dflash2_tok_per_cycle": 4.2,
+      "thermal_state": "fair"
+    }
+  ],
+  "opencode_tool_call_check": {
+    "cold_turn": {
+      "prompt_tokens": 13031,
+      "cached_tokens": 0,
+      "ttft_s": 118.9,
+      "decode_tok_s": 19.0,
+      "dflash2_tok_per_cycle": 5.9
+    },
+    "cached_followup_turns": {
+      "prompt_tokens_range": [13169, 16468],
+      "ttft_s_range": [4.3, 10.3],
+      "decode_tok_s_range": [11.4, 20.7],
+      "dflash2_tok_per_cycle_range": [3.7, 5.5]
+    }
+  }
+}
